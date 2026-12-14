@@ -158,7 +158,7 @@ plansServer <- function(
           id = 'precinct_fill',
           fill_color = discrete_palette(
             pal(),
-            redistio_curr_plan$pl,
+            shiny::isolate(selected_plan()) %||% redistio_curr_plan$pl,
             column = 'redistio_id'
           ),
           fill_opacity = fill_opacity,

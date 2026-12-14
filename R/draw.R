@@ -886,7 +886,10 @@ draw <- function(
       shiny::tagList(
         shiny::tags$div(
           style = 'padding: 2px 0; margin-bottom: 2px; font-size: 0.8em;',
-          shiny::tags$strong(paste0('District: ', hd$district)),
+          shiny::tags$strong(paste0(
+            'District: ',
+            redistio_curr_plan$pl[hd$precinct]
+          )),
           ' ',
           shiny::tags$span(
             style = 'color: #666;',
