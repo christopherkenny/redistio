@@ -98,8 +98,8 @@ redistio_panel(
 #> {
 #>     shiny::uiOutput(shiny::NS(id, "panel"))
 #> }
-#> <bytecode: 0x6339bdf590d0>
-#> <environment: 0x6339bdf56dc0>
+#> <bytecode: 0x624ad9ea7a20>
+#> <environment: 0x624ad9ea57f0>
 #> 
 #> $server
 #> function (id, ctx) 
@@ -110,8 +110,8 @@ redistio_panel(
 #>         })
 #>     })
 #> }
-#> <bytecode: 0x6339bdf55738>
-#> <environment: 0x6339bdf56dc0>
+#> <bytecode: 0x624ad9ea7eb8>
+#> <environment: 0x624ad9ea57f0>
 #> 
 #> $position
 #> [1] "pinned"
