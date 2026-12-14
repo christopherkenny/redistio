@@ -2,6 +2,13 @@
 
 ## redistio 0.0.0.9002
 
+- [`draw()`](http://www.christophertkenny.com/redistio/reference/draw.md)
+  accepts `sidebar_panels`, custom panels for the right sidebar of the
+  drawing panel.
+- [`redistio_panel()`](http://www.christophertkenny.com/redistio/reference/redistio_panel.md)
+  defines a custom sidebar panel, either as a Shiny module receiving the
+  current plan and app context or as a `render` function of the plan.
+  This can be placed as a sidebar tab or pinned above the standard tabs.
 - Revises internal layer ID promotion scheme to fit (unclear) breaking
   changes between `mapgl` 0.4.4 and 0.4.6.
 

@@ -32,3 +32,6 @@
   :
 
   Set options for `redistio`
+
+- [`redistio_panel()`](http://www.christophertkenny.com/redistio/reference/redistio_panel.md)
+  : Create a custom sidebar panel

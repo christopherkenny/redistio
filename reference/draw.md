@@ -20,6 +20,7 @@ draw(
   plans = NULL,
   plans_fn = NULL,
   hover_fn = hover_precinct,
+  sidebar_panels = NULL,
   opts = redistio_options()
 )
 ```
@@ -86,6 +87,12 @@ draw(
 
   Function to generate tables for mouse hovering. Default is
   [`hover_precinct()`](http://www.christophertkenny.com/redistio/reference/hover_precinct.md).
+
+- sidebar_panels:
+
+  A list of custom panels for the right sidebar of the drawing view,
+  each created with
+  [`redistio_panel()`](http://www.christophertkenny.com/redistio/reference/redistio_panel.md).
 
 - opts:
 
