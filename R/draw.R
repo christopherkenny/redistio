@@ -802,10 +802,14 @@ draw <- function(
       undo_l(undo_once(undo_l()))
 
       last_pl <- undo_l()$undo[[undo_l()$undo_index]]
+      changed <- which(
+        last_pl != redistio_curr_plan$pl |
+          xor(is.na(last_pl), is.na(redistio_curr_plan$pl))
+      )
       redistio_curr_plan$pl <- last_pl
 
       mapgl::maplibre_proxy('map') |>
-        set_district_state(redistio_curr_plan$pl) |>
+        set_district_state(last_pl[changed], feature_ids = changed - 1L) |>
         update_shape_style(
           input$fill_column,
           pal(),
