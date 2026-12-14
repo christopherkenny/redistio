@@ -1,9 +1,15 @@
 distr_pop <- function(pop, total, plan, ndists) {
-  pops <- vapply(
-    X = seq_len(ndists),
-    FUN = function(x) sum(pop[which(plan == x)]),
-    FUN.VALUE = double(1)
-  )
+  district <- match(plan, seq_len(ndists))
+  assigned <- which(!is.na(district))
+  pops <- numeric(ndists)
+  if (length(assigned) > 0L) {
+    totals <- rowsum(
+      as.double(pop[assigned]),
+      district[assigned],
+      reorder = FALSE
+    )
+    pops[as.integer(rownames(totals))] <- totals[, 1L]
+  }
   c(total - sum(pops), pops)
 }
 

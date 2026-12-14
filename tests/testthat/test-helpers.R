@@ -12,8 +12,15 @@ test_that('distr_pop handles unassigned precincts', {
   plan <- c(1, NA, 2, 2)
   total <- sum(pop)
 
-  result <- distr_pop(pop, total, plan, ndists = 2)
-  expect_equal(result, c(200, 100, 700))
+  result <- distr_pop(pop, total, plan, ndists = 3)
+  expect_equal(result, c(200, 100, 700, 0))
+  expect_equal(distr_pop(pop, total, rep(NA_integer_, 4L), 2L), c(1000, 0, 0))
+  expect_equal(distr_pop(numeric(), 0, integer(), 2L), c(0, 0, 0))
+})
+
+test_that('distr_pop avoids integer overflow in district totals', {
+  pop <- rep(.Machine$integer.max, 2L)
+  expect_equal(distr_pop(pop, sum(pop), c(1L, 1L), 1L), c(0, sum(pop)))
 })
 
 test_that('generate_lock_icons marks locked districts', {
