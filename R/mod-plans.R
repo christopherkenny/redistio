@@ -157,7 +157,7 @@ plansServer <- function(
           source = 'redistio',
           id = 'precinct_fill',
           fill_color = discrete_palette(
-            pal(),
+            shiny::isolate(pal()),
             shiny::isolate(selected_plan()) %||% redistio_curr_plan$pl,
             column = 'redistio_id'
           ),
@@ -260,14 +260,23 @@ plansServer <- function(
       plan_vec <- as.integer(plans_mat[, col_idx])
 
       selected_plan(plan_vec)
-
-      mapgl::maplibre_proxy('plans_map') |>
-        mapgl::set_paint_property(
-          layer_id = 'precinct_fill',
-          name = 'fill-color',
-          value = discrete_palette(pal(), plan_vec)
-        )
     })
+
+    shiny::observeEvent(
+      list(selected_plan(), pal()),
+      {
+        mapgl::maplibre_proxy('plans_map') |>
+          mapgl::set_paint_property(
+            layer_id = 'precinct_fill',
+            name = 'fill-color',
+            value = discrete_palette(
+              pal(),
+              selected_plan() %||% redistio_curr_plan$pl
+            )
+          )
+      },
+      ignoreInit = TRUE
+    )
 
     # adopt the selected plan
     shiny::observeEvent(input$adopt_plan, {
