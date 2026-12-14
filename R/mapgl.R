@@ -4,11 +4,15 @@ discrete_palette <- function(palette, rcp, column = 'redistio_id', base = 0) {
   idx <- idx[!is.na(p)]
   p <- p[!is.na(p)]
 
-  mapgl::match_expr(
-    column = column,
-    values = as.character(idx),
-    stops = p,
-    default = '#000000'
+  p <- ifelse(
+    substr(p, 1L, 1L) == '#' & nchar(p) == 9L,
+    substr(p, 1L, 7L),
+    p
+  )
+  c(
+    list('match', list('get', column)),
+    as.list(rbind(as.character(idx), p)),
+    list('#000000')
   )
 }
 

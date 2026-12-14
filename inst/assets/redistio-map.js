@@ -28,13 +28,15 @@
         return;
       }
 
-      for (var i = 0; i < message.feature_ids.length; i += 1) {
+      var featureIds = [].concat(message.feature_ids);
+      var districts = [].concat(message.districts);
+      for (var i = 0; i < featureIds.length; i += 1) {
         map.setFeatureState(
           {
             source: message.source,
-            id: message.feature_ids[i]
+            id: featureIds[i]
           },
-          { district: message.districts[i] }
+          { district: districts[i] }
         );
       }
     }
