@@ -132,9 +132,8 @@ plansServer <- function(
       summary_tb
     })
 
-    # render the preview map (shows current plan initially)
-    output$plans_map <- mapgl::renderMaplibre({
-      district_centroids <- shp |>
+    district_centroids <- shiny::reactive({
+      shp |>
         dplyr::mutate(district = redistio_curr_plan$pl) |>
         dplyr::filter(!is.na(.data$district)) |>
         dplyr::group_by(.data$district) |>
@@ -142,7 +141,10 @@ plansServer <- function(
         sf::st_centroid() |>
         dplyr::mutate(label = as.character(.data$district)) |>
         suppressWarnings()
+    })
 
+    # render the preview map (shows current plan initially)
+    output$plans_map <- mapgl::renderMaplibre({
       map_plans <- mapgl::maplibre(
         style = leaf_tiles,
         bounds = shp
@@ -164,7 +166,7 @@ plansServer <- function(
         ) |>
         mapgl::add_source(
           id = 'district_labels',
-          data = district_centroids
+          data = district_centroids()
         ) |>
         mapgl::add_symbol_layer(
           id = 'district_label_layer',
