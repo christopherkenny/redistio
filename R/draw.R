@@ -16,6 +16,8 @@
 #' @param plans_fn a function to add a reference plan to `plans` and compute summary statistics.
 #'   Should follow the signature of `add_plan_stats()`.
 #' @param hover_fn Function to generate tables for mouse hovering. Default is `hover_precinct()`.
+#' @param sidebar_panels A list of custom panels for the right sidebar of the
+#'   drawing view, each created with [redistio_panel()].
 #' @param opts list of options. Default is `redistio_options()`
 #'
 #' @return Shiny app
@@ -42,6 +44,7 @@ draw <- function(
   plans = NULL,
   plans_fn = NULL,
   hover_fn = hover_precinct,
+  sidebar_panels = NULL,
   opts = redistio_options()
 ) {
   # defaults ----
@@ -161,6 +164,8 @@ draw <- function(
 
   # prep layers -----
   layers <- prep_layers(layers, shp)
+
+  sidebar_panels <- prep_sidebar_panels(sidebar_panels)
 
   # other prep ----
 
@@ -325,7 +330,8 @@ draw <- function(
               position = 'right',
               id = 'map-right-sidebar',
               width = 300,
-              bslib::navset_bar(
+              build_sidebar_panel_ui(sidebar_panels, 'pinned'),
+              rlang::inject(bslib::navset_bar(
                 id = 'tabRight',
                 bslib::nav_panel(
                   title = 'Population',
@@ -341,6 +347,7 @@ draw <- function(
                     shiny::uiOutput('hover_panel')
                   )
                 ),
+                !!!build_sidebar_panel_ui(sidebar_panels, 'tab'),
                 bslib::nav_menu(
                   title = 'More',
                   bslib::nav_panel(
@@ -405,7 +412,7 @@ draw <- function(
                   align = 'right'
                 ),
                 selected = 'Precinct'
-              )
+              ))
             )
           ) # end layout_sidebar
         ), # end layout_sidebar
@@ -1136,6 +1143,37 @@ draw <- function(
       ndists,
       tgt_pop
     )
+
+    # custom sidebar panels ----
+    # read-only views so custom panels cannot bypass the undo log
+    panel_ctx <- list(
+      plan = shiny::reactive(redistio_curr_plan$pl),
+      shp = shp,
+      ndists = ndists,
+      pop_col = pop_col,
+      tgt_pop = tgt_pop,
+      pop_bounds = as.integer(c(min_pop, max_pop)),
+      palette = shiny::reactive(palette_reactive()),
+      hovered = shiny::reactive({
+        if (is.null(input$map_feature_hover)) {
+          return(NULL)
+        }
+        as.integer(get_mapgl_feature_id(input$map_feature_hover))
+      }),
+      # row 1 of the district table is the eraser
+      selected_district = shiny::reactive({
+        row <- input$district_rows_selected
+        if (is.null(row)) {
+          return(NULL)
+        }
+        c(NA_integer_, seq_len(ndists))[row]
+      }),
+      # bind to the app session; a module session would namespace the id
+      map = \() mapgl::maplibre_proxy('map', session = session)
+    )
+    for (panel in sidebar_panels) {
+      panel$server(panel$id, panel_ctx)
+    }
 
     # planscore nav panel ----
     planscoreServer(

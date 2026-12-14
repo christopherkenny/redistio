@@ -19,6 +19,7 @@ draw(
   plans = NULL,
   plans_fn = NULL,
   hover_fn = hover_precinct,
+  sidebar_panels = NULL,
   opts = redistio_options()
 )
 }
@@ -52,6 +53,9 @@ if installed, \code{crayons::crayons$no_48}.}
 Should follow the signature of \code{add_plan_stats()}.}
 
 \item{hover_fn}{Function to generate tables for mouse hovering. Default is \code{hover_precinct()}.}
+
+\item{sidebar_panels}{A list of custom panels for the right sidebar of the
+drawing view, each created with \code{\link[=redistio_panel]{redistio_panel()}}.}
 
 \item{opts}{list of options. Default is \code{redistio_options()}}
 }
